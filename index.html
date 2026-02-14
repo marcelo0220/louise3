@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Journey For You ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Quicksand:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #0a0a0a;
+            color: white;
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ff6b9d;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 107, 157, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: transform 0.3s ease;
+            mix-blend-mode: difference;
+        }
+
+        /* Animated gradient background */
+        .bg-gradient {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #ee5a6f, #f4538a);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float-particle 20s infinite ease-in-out;
+        }
+
+        @keyframes float-particle {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translate(100vw, -100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            animation: fadeInScale 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Welcome screen */
+        .welcome-box {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, #ffb3d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        /* Choice screen */
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .choice-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .choice-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.3), rgba(196, 69, 105, 0.3));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .choice-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            border-color: #ff6b9d;
+            box-shadow: 0 20px 50px rgba(255, 107, 157, 0.4);
+        }
+
+        .choice-card:hover::before {
+            opacity: 1;
+        }
+
+        .choice-icon {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .choice-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .choice-desc {
+            font-size: 0.95em;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Message screen */
+        .message-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .message-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .message-content {
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Quiz game */
+        .quiz-question {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 20px;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 107, 157, 0.3);
+            border-color: #ff6b9d;
+            transform: translateX(10px);
+        }
+
+        .quiz-option.correct {
+            background: rgba(76, 217, 100, 0.3);
+            border-color: #4cd964;
+        }
+
+        .quiz-option.wrong {
+            background: rgba(255, 59, 48, 0.3);
+            border-color: #ff3b30;
+        }
+
+        /* Memory game */
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5em;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .memory-card .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backface-visibility: hidden;
+            transition: transform 0.6s;
+        }
+
+        .memory-card .front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backface-visibility: hidden;
+            transform: rotateY(180deg);
+            transition: transform 0.6s;
+        }
+
+        .memory-card.flipped .back {
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.flipped .front {
+            transform: rotateY(0deg);
+        }
+
+        .memory-card.matched {
+            background: rgba(76, 217, 100, 0.3);
+            border-color: #4cd964;
+        }
+
+        /* Timer and score */
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        /* Final screen */
+        .final-message {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .final-message h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            margin-bottom: 30px;
+        }
+
+        .final-message p {
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .heart-explosion {
+            position: fixed;
+            pointer-events: none;
+            font-size: 30px;
+            animation: explode 2s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            margin-top: 30px;
+            padding: 15px 40px;
+        }
+
+        /* Reasons list */
+        .reasons-list {
+            margin: 30px 0;
+        }
+
+        .reason-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 15px;
+            border-left: 4px solid #ff6b9d;
+            animation: slideInLeft 0.6s ease-out backwards;
+        }
+
+        .reason-item:nth-child(1) { animation-delay: 0.1s; }
+        .reason-item:nth-child(2) { animation-delay: 0.2s; }
+        .reason-item:nth-child(3) { animation-delay: 0.3s; }
+        .reason-item:nth-child(4) { animation-delay: 0.4s; }
+        .reason-item:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .reason-number {
+            font-size: 2em;
+            font-weight: 700;
+            color: #ff6b9d;
+            margin-right: 15px;
+            float: left;
+        }
+
+        /* Music visualizer */
+        .music-visualizer {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            gap: 5px;
+            z-index: 100;
+        }
+
+        .visualizer-bar {
+            width: 4px;
+            height: 20px;
+            background: rgba(255, 107, 157, 0.8);
+            border-radius: 2px;
+            animation: visualize 0.6s ease-in-out infinite;
+        }
+
+        .visualizer-bar:nth-child(2) { animation-delay: 0.1s; }
+        .visualizer-bar:nth-child(3) { animation-delay: 0.2s; }
+        .visualizer-bar:nth-child(4) { animation-delay: 0.3s; }
+        .visualizer-bar:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes visualize {
+            0%, 100% { height: 20px; }
+            50% { height: 40px; }
+        }
+
+        .music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+            background: rgba(255, 107, 157, 0.4);
+        }
+
+        /* Progress indicator */
+        .progress-indicator {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .progress-dot.active {
+            background: #ff6b9d;
+            transform: scale(1.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Background -->
+    <div class="bg-gradient"></div>
+
+    <!-- Particles -->
+    <div id="particles"></div>
+
+    <!-- Progress -->
+    <div class="progress-indicator" id="progressIndicator"></div>
+
+    <!-- Music visualizer -->
+    <div class="music-visualizer" id="visualizer">
+        <div class="visualizer-bar"></div>
+        <div class="visualizer-bar"></div>
+        <div class="visualizer-bar"></div>
+        <div class="visualizer-bar"></div>
+        <div class="visualizer-bar"></div>
+    </div>
+
+    <!-- Music toggle -->
+    <div class="music-toggle" id="musicToggle">🎵</div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-piano-melody-533.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- Screen 1: Welcome -->
+        <div class="screen active" id="screen1">
+            <div class="welcome-box">
+                <h1>Hey Beautiful ❤️</h1>
+                <p class="subtitle">I made something special just for you...</p>
+                <button class="btn" onclick="startJourney()">Start Our Journey ✨</button>
+            </div>
+        </div>
+
+        <!-- Screen 2: Choices -->
+        <div class="screen" id="screen2">
+            <div class="message-box">
+                <h2 class="message-title">Choose Your Adventure 💕</h2>
+                <p style="text-align: center; font-size: 1.1em; margin-bottom: 20px;">
+                    What would you like to experience first?
+                </p>
+                <div class="choice-grid">
+                    <div class="choice-card" onclick="showScreen('screen3')">
+                        <span class="choice-icon">💌</span>
+                        <div class="choice-title">Love Letter</div>
+                        <div class="choice-desc">Read my heart</div>
+                    </div>
+                    <div class="choice-card" onclick="showScreen('screen4')">
+                        <span class="choice-icon">🎮</span>
+                        <div class="choice-title">Love Quiz</div>
+                        <div class="choice-desc">How well do we know each other?</div>
+                    </div>
+                    <div class="choice-card" onclick="showScreen('screen5')">
+                        <span class="choice-icon">🧠</span>
+                        <div class="choice-title">Memory Game</div>
+                        <div class="choice-desc">Match our moments</div>
+                    </div>
+                    <div class="choice-card" onclick="showScreen('screen6')">
+                        <span class="choice-icon">💝</span>
+                        <div class="choice-title">Reasons Why</div>
+                        <div class="choice-desc">Why I love you</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 3: Love Letter -->
+        <div class="screen" id="screen3">
+            <div class="message-box">
+                <h2 class="message-title">My Dearest Love 💕</h2>
+                <div class="message-content">
+                    <p style="margin-bottom: 20px;">
+                        Every single day with you feels like a gift I never want to unwrap too quickly. 
+                        You've turned my world into something magical, something I never knew was possible.
+                    </p>
+                    <p style="margin-bottom: 20px;">
+                        Your smile is my favorite sight in the world. The way you laugh makes everything 
+                        better. Your kindness, your strength, your beautiful soul - everything about you 
+                        makes me fall deeper in love.
+                    </p>
+                    <p style="margin-bottom: 20px;">
+                        I love how you make ordinary moments extraordinary. How you understand me without 
+                        words. How being with you feels like coming home.
+                    </p>
+                    <p style="margin-bottom: 20px;">
+                        Thank you for being you. For choosing me. For making my life infinitely better 
+                        just by being in it.
+                    </p>
+                    <p style="text-align: center; font-size: 1.4em; margin-top: 30px; font-family: 'Playfair Display', serif;">
+                        Forever and always yours ❤️
+                    </p>
+                </div>
+                <button class="btn back-btn" onclick="showScreen('screen2')">Back to Menu</button>
+            </div>
+        </div>
+
+        <!-- Screen 4: Quiz -->
+        <div class="screen" id="screen4">
+            <div class="message-box">
+                <h2 class="message-title">Our Love Quiz 💕</h2>
+                <div id="quizContainer">
+                    <div class="quiz-question" id="quizQuestion"></div>
+                    <div class="quiz-options" id="quizOptions"></div>
+                </div>
+                <div id="quizResult" style="text-align: center; margin-top: 30px; font-size: 1.3em; display: none;"></div>
+                <button class="btn back-btn" onclick="showScreen('screen2')" style="display: none;" id="quizBackBtn">Back to Menu</button>
+            </div>
+        </div>
+
+        <!-- Screen 5: Memory Game -->
+        <div class="screen" id="screen5">
+            <div class="message-box">
+                <h2 class="message-title">Memory Game 🧠</h2>
+                <div class="game-stats">
+                    <div>Moves: <span id="moves">0</span></div>
+                    <div>Matches: <span id="matches">0</span>/8</div>
+                </div>
+                <div class="memory-grid" id="memoryGrid"></div>
+                <div id="memoryResult" style="text-align: center; margin-top: 20px; font-size: 1.2em; display: none;"></div>
+                <button class="btn back-btn" onclick="showScreen('screen2')">Back to Menu</button>
+            </div>
+        </div>
+
+        <!-- Screen 6: Reasons -->
+        <div class="screen" id="screen6">
+            <div class="message-box">
+                <h2 class="message-title">Reasons I Love You 💖</h2>
+                <div class="reasons-list">
+                    <div class="reason-item">
+                        <span class="reason-number">1</span>
+                        <div><strong>Your Smile:</strong> It lights up my entire world and makes everything better instantly.</div>
+                    </div>
+                    <div class="reason-item">
+                        <span class="reason-number">2</span>
+                        <div><strong>Your Kindness:</strong> The way you care for others shows the beauty of your heart.</div>
+                    </div>
+                    <div class="reason-item">
+                        <span class="reason-number">3</span>
+                        <div><strong>Your Strength:</strong> You inspire me every day with your courage and resilience.</div>
+                    </div>
+                    <div class="reason-item">
+                        <span class="reason-number">4</span>
+                        <div><strong>Your Laugh:</strong> It's the most beautiful sound I've ever heard, pure joy.</div>
+                    </div>
+                    <div class="reason-item">
+                        <span class="reason-number">5</span>
+                        <div><strong>Being Together:</strong> Every moment with you feels like exactly where I'm meant to be.</div>
+                    </div>
+                </div>
+                <p style="text-align: center; font-size: 1.3em; margin-top: 30px; font-family: 'Playfair Display', serif;">
+                    And a million more reasons... ❤️
+                </p>
+                <button class="btn back-btn" onclick="showScreen('screen2')">Back to Menu</button>
+            </div>
+        </div>
+
+        <!-- Screen 7: Final -->
+        <div class="screen" id="screen7">
+            <div class="message-box final-message">
+                <h2>You're Amazing! 🎉</h2>
+                <p>Thank you for being you and for making my life so special.</p>
+                <p style="font-size: 1.5em; margin-top: 30px;">I love you more than words can say ❤️</p>
+                <button class="btn" onclick="createHeartExplosion(event)">Click for Love! 💕</button>
+                <button class="btn back-btn" onclick="showScreen('screen2')">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Custom cursor
+        const cursor = document.querySelector('.cursor');
+        const follower = document.querySelector('.cursor-follower');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                follower.style.left = e.clientX + 'px';
+                follower.style.top = e.clientY + 'px';
+            }, 100);
+        });
+
+        document.addEventListener('mousedown', () => {
+            cursor.style.transform = 'scale(0.8)';
+        });
+
+        document.addEventListener('mouseup', () => {
+            cursor.style.transform = 'scale(1)';
+        });
+
+        // Create particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Screen navigation
+        let currentScreen = 1;
+        const screens = ['screen1', 'screen2', 'screen3', 'screen4', 'screen5', 'screen6', 'screen7'];
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            currentScreen = screens.indexOf(screenId);
+            updateProgress();
+        }
+
+        function startJourney() {
+            showScreen('screen2');
+            const music = document.getElementById('bgMusic');
+            music.play().catch(e => console.log('Autoplay prevented'));
+        }
+
+        function updateProgress() {
+            const indicator = document.getElementById('progressIndicator');
+            indicator.innerHTML = '';
+            screens.forEach((screen, index) => {
+                if (index > 0) {
+                    const dot = document.createElement('div');
+                    dot.className = 'progress-dot';
+                    if (index === currentScreen) dot.classList.add('active');
+                    indicator.appendChild(dot);
+                }
+            });
+        }
+
+        updateProgress();
+
+        // Music control
+        let musicPlaying = false;
+        const music = document.getElementById('bgMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const visualizer = document.getElementById('visualizer');
+
+        musicToggle.addEventListener('click', () => {
+            if (musicPlaying) {
+                music.pause();
+                musicToggle.textContent = '🔇';
+                visualizer.style.display = 'none';
+            } else {
+                music.play().catch(e => console.log('Music play prevented'));
+                musicToggle.textContent = '🎵';
+                visualizer.style.display = 'flex';
+            }
+            musicPlaying = !musicPlaying;
+        });
+
+        music.addEventListener('play', () => {
+            musicPlaying = true;
+            musicToggle.textContent = '🎵';
+            visualizer.style.display = 'flex';
+        });
+
+        // Quiz game
+        const quizQuestions = [
+            {
+                question: "What makes you smile the most when we're together?",
+                options: ["Our conversations", "Our adventures", "Just being close", "All of the above"],
+                correct: 3,
+                response: "That's what I love too! Every moment with you is special! 💕"
+            },
+            {
+                question: "How do I make you feel?",
+                options: ["Loved and cherished", "Safe and secure", "Happy and excited", "All of these"],
+                correct: 3,
+                response: "Perfect! Because that's exactly what you deserve! ❤️"
+            },
+            {
+                question: "What's your favorite thing about us?",
+                options: ["How we understand each other", "Our silly moments", "How comfortable we are", "Everything!"],
+                correct: 3,
+                response: "Mine too! We're perfect together! 🥰"
+            }
+        ];
+
+        let currentQuestion = 0;
+
+        function loadQuiz() {
+            if (currentQuestion < quizQuestions.length) {
+                const q = quizQuestions[currentQuestion];
+                document.getElementById('quizQuestion').textContent = q.question;
+                const optionsContainer = document.getElementById('quizOptions');
+                optionsContainer.innerHTML = '';
+                
+                q.options.forEach((option, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'quiz-option';
+                    div.textContent = option;
+                    div.onclick = () => answerQuiz(index);
+                    optionsContainer.appendChild(div);
+                });
+            } else {
+                showScreen('screen7');
+            }
+        }
+
+        function answerQuiz(selected) {
+            const q = quizQuestions[currentQuestion];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options[selected].classList.add(selected === q.correct ? 'correct' : 'wrong');
+            options[q.correct].classList.add('correct');
+            
+            setTimeout(() => {
+                document.getElementById('quizResult').innerHTML = q.response;
+                document.getElementById('quizResult').style.display = 'block';
+                
+                setTimeout(() => {
+                    currentQuestion++;
+                    document.getElementById('quizResult').style.display = 'none';
+                    loadQuiz();
+                }, 2000);
+            }, 1000);
+        }
+
+        // Load quiz when screen 4 is shown
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('[onclick*="screen4"]')) {
+                setTimeout(() => {
+                    currentQuestion = 0;
+                    loadQuiz();
+                }, 100);
+            }
+        });
+
+        // Memory game
+        const memoryEmojis = ['💕', '💖', '💗', '💝', '💘', '💞', '❤️', '💓'];
+        let memoryCards = [...memoryEmojis, ...memoryEmojis];
+        let flippedCards = [];
+        let moves = 0;
+        let matches = 0;
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function createMemoryGame() {
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            memoryCards = shuffleArray([...memoryEmojis, ...memoryEmojis]);
+            moves = 0;
+            matches = 0;
+            flippedCards = [];
+            
+            document.getElementById('moves').textContent = '0';
+            document.getElementById('matches').textContent = '0';
+            document.getElementById('memoryResult').style.display = 'none';
+            
+            memoryCards.forEach((emoji, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.innerHTML = `
+                    <div class="back">❓</div>
+                    <div class="front">${emoji}</div>
+                `;
+                card.dataset.index = index;
+                card.dataset.emoji = emoji;
+                card.onclick = () => flipCard(card);
+                grid.appendChild(card);
+            });
+        }
+
+        function flipCard(card) {
+            if (flippedCards.length === 2 || card.classList.contains('flipped') || card.classList.contains('matched')) {
+                return;
+            }
+            
+            card.classList.add('flipped');
+            flippedCards.push(card);
+            
+            if (flippedCards.length === 2) {
+                moves++;
+                document.getElementById('moves').textContent = moves;
+                
+                setTimeout(() => {
+                    checkMatch();
+                }, 1000);
+            }
+        }
+
+        function checkMatch() {
+            const [card1, card2] = flippedCards;
+            
+            if (card1.dataset.emoji === card2.dataset.emoji) {
+                card1.classList.add('matched');
+                card2.classList.add('matched');
+                matches++;
+                document.getElementById('matches').textContent = matches;
+                
+                if (matches === 8) {
+                    setTimeout(() => {
+                        document.getElementById('memoryResult').innerHTML = 
+                            `🎉 Perfect! You completed it in ${moves} moves! 💕`;
+                        document.getElementById('memoryResult').style.display = 'block';
+                    }, 500);
+                }
+            } else {
+                card1.classList.remove('flipped');
+                card2.classList.remove('flipped');
+            }
+            
+            flippedCards = [];
+        }
+
+        // Initialize memory game when screen 5 is shown
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('[onclick*="screen5"]')) {
+                setTimeout(createMemoryGame, 100);
+            }
+        });
+
+        // Heart explosion
+        function createHeartExplosion(e) {
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-explosion';
+                heart.textContent = ['❤️', '💕', '💖', '💗', '💝'][Math.floor(Math.random() * 5)];
+                heart.style.left = e.clientX + 'px';
+                heart.style.top = e.clientY + 'px';
+                
+                const angle = (Math.PI * 2 * i) / 30;
+                const distance = 100 + Math.random() * 200;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                heart.style.setProperty('--tx', tx + 'px');
+                heart.style.setProperty('--ty', ty + 'px');
+                
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 2000);
+            }
+        }
+    </script>
+</body>
+</html>
